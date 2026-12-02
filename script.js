@@ -31,4 +31,8 @@ function playRound (playerChoice){
             computerChoice = 'scissors';
         }
         console.log("Computers choice: " + computerChoice);
+
+//Show choices as images on screen
+document.getElementById('playerImg').src = "images/" + playerChoice + ".svg";
+document.getElementById('computerImg').src = "images/" + computerChoice + ".svg";
 }
