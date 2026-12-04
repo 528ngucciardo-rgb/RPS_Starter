@@ -24,15 +24,80 @@ function playRound (playerChoice){
 
     if(randomNumber === 0){
 
-        computerChoice = 'rock';
-        }else if(randomNumber ===1){
-            computerChoice = 'paper';
+        computerChoice = 'Rock';
+        } else if(randomNumber ===1){
+            computerChoice = 'Paper';
         } else {
-            computerChoice = 'scissors';
+            computerChoice = 'Scissors';
         }
         console.log("Computers choice: " + computerChoice);
 
 //Show choices as images on screen
 document.getElementById('playerImg').src = "images/" + playerChoice + ".svg";
 document.getElementById('computerImg').src = "images/" + computerChoice + ".svg";
+
+//Get winner
+let winner;
+
+if(playerChoice === computerChoice){
+    winner = "tie";
+} else if ((playerChoice === 'Rock' && computerChoice === 'Scissors') || (playerChoice === 'Paper' && computerChoice === 'Rock') || (playerChoice === 'Scissors' && computerChoice === 'Paper'))
+{
+    winner = "player";
+} else {
+    winner = "computer";
+}
+
+console.log("Winner is: " + winner);
+
+//Show messages and update score
+let baseMessage = "You picked " + playerChoice + " and the computer picked " + computerChoice + ". ";
+
+if (winner === "tie") {
+    document.getElementById('roundResult').textContent = baseMessage + "It's a tie!";
+} else if (winner === "player") {
+    document.getElementById('roundResult').textContent = baseMessage + playerName + " wins this round!";
+    playerWins = playerWins + 1;
+    document.getElementById('playerScore').textContent = playerWins;
+} else {
+    document.getElementById('roundResult').textContent = baseMessage + "Computer wins this round!";
+    computerWins = computerWins + 1;
+    document.getElementById('computerScore').textContent = computerWins;
+}
+
+//Keep track of score
+console.log("Score: " + playerWins + " - " + computerWins);
+
+if (playerWins === 2) {
+    document.getElementById('winMessage').textContent = playerName + " wins the series!";
+    document.getElementById('winBanner').classList.remove('d-none');
+    document.getElementById('choiceButtons').classList.add('d-none');
+    document.body.style.backgroundColor = "#00ff00";
+} else if (computerWins === 2) {
+    document.getElementById('winMessage').textContent = "Computer wins the series!";
+    document.getElementById('winBanner').classList.remove('d-none');
+    document.getElementById('choiceButtons').classList.add('d-none');
+    document.body.style.backgroundColor = "#ff0000";
+}
+
+}
+
+//Play again
+function resetGame() {
+
+    playerWins= 0;
+    computerWins = 0;
+
+    document.getElementById('playerScore').textContent = 0;
+    document.getElementById('computerScore').textContent = 0;
+
+    document.getElementById('playerImg').src = "images/mystery.svg";
+    document.getElementById('computerImg').src = "images/mystery.svg";
+
+    document.getElementById('roundResult').textContent = "Choose now!";
+
+    document.getElementById('winBanner').classList.add('d-none');
+    document.getElementById('choiceButtons').classList.remove('d-none');
+
+    document.body.style.backgroundColor = "";
 }
