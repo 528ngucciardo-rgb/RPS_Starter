@@ -24,24 +24,24 @@ function playRound (playerChoice){
 
     if(randomNumber === 0){
 
-        computerChoice = 'Rock';
+        computerChoice = 'Bulbasaur';
         } else if(randomNumber ===1){
-            computerChoice = 'Paper';
+            computerChoice = 'Charmander';
         } else {
-            computerChoice = 'Scissors';
+            computerChoice = 'Squirtle';
         }
         console.log("Computers choice: " + computerChoice);
 
 //Show choices as images on screen
-document.getElementById('playerImg').src = "images/" + playerChoice + ".svg";
-document.getElementById('computerImg').src = "images/" + computerChoice + ".svg";
+document.getElementById('playerImg').src = "images/" + playerChoice + ".png";
+document.getElementById('computerImg').src = "images/" + computerChoice + ".png";
 
 //Get winner
 let winner;
 
 if(playerChoice === computerChoice){
     winner = "tie";
-} else if ((playerChoice === 'Rock' && computerChoice === 'Scissors') || (playerChoice === 'Paper' && computerChoice === 'Rock') || (playerChoice === 'Scissors' && computerChoice === 'Paper'))
+} else if ((playerChoice === 'Bulbasaur' && computerChoice === 'Squirtle') || (playerChoice === 'Charmander' && computerChoice === 'Bulbasaur') || (playerChoice === 'Squirtle' && computerChoice === 'Charmander'))
 {
     winner = "player";
 } else {

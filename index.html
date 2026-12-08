@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Rock Paper Scissors</title>
+  <title>Pokémon RPS Showdown</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -11,39 +11,120 @@
 
   <nav class="navbar site-nav">
     <div class="container">
-      <span class="navbar-brand">Rock Paper Scissors</span>
-      <span class="nav-tag">Best of 3</span>
+      <a class="navbar-brand" href="#" aria-label="Pokémon RPS Showdown home">
+        <img src="images/pokeball.png" alt="">
+        <span>Pokémon <strong>RPS Showdown</strong></span>
+      </a>
+      <span class="nav-tag">BEST OF 3</span>
     </div>
   </nav>
 
-  <header class="hero text-center">
-    <div class="container">
-      <h1 id="greeting">Welcome, Player!</h1>
-      <p class="lead">First to win 2 rounds takes the series.</p>
-    </div>
-  </header>
-
   <main class="container my-4">
+    <input class="screen-toggle" type="checkbox" id="startToggle">
 
-    <section class="row justify-content-center text-center mb-4">
-      <div class="col-6 col-md-3">
-        <div class="score-box">
-          <p class="score-label">You</p>
-          <p class="score-number" id="playerScore">0</p>
-        </div>
+    <section class="welcome-screen text-center">
+      <header class="hero">
+        <p class="eyebrow">A trainer challenge</p>
+        <h1 id="greeting">Welcome, Player!</h1>
+        <p class="lead">Choose your first partner and step into the arena!</p>
+      </header>
+      <div class="starter-line" aria-label="Meet the starter Pokémon">
+        <figure class="starter-figure">
+          <img src="images/bulbasaur-animated-sprite-front.gif" alt="Bulbasaur">
+          <figcaption>Bulbasaur</figcaption>
+        </figure>
+        <figure class="starter-figure">
+          <img src="images/charmander-animated-sprite-front.gif" alt="Charmander">
+          <figcaption>Charmander</figcaption>
+        </figure>
+        <figure class="starter-figure">
+          <img src="images/squirtle-animated-sprite-front.gif" alt="Squirtle">
+          <figcaption>Squirtle</figcaption>
+        </figure>
       </div>
-      <div class="col-6 col-md-3">
-        <div class="score-box">
-          <p class="score-label">Computer</p>
-          <p class="score-number" id="computerScore">0</p>
-        </div>
+      <label class="start-button" for="startToggle">Click to start</label>
+    </section>
+
+    <input class="screen-toggle pokemon-pick" type="radio" name="starter" id="chooseBulbasaur">
+    <input class="screen-toggle pokemon-pick" type="radio" name="starter" id="chooseCharmander">
+    <input class="screen-toggle pokemon-pick" type="radio" name="starter" id="chooseSquirtle">
+
+    <section class="selection-screen text-center">
+      <p class="eyebrow">Choose your partner</p>
+      <h1 class="screen-title">Pick your Pokémon!</h1>
+      <p class="screen-subtitle">Hover over a Poké Ball to meet your new battle buddy.</p>
+      <div class="pokemon-select-row">
+        <label class="pokemon-card" for="chooseBulbasaur">
+          <span class="pokemon-ball">
+            <img class="pokeball-art" src="images/pokeball.png" alt="">
+            <img class="emerging-pokemon" src="images/bulbasaur-animated-sprite-front.gif" alt="">
+          </span>
+          <span class="pokemon-select-name">Bulbasaur</span>
+          <span class="pokemon-type grass-type">Grass type</span>
+        </label>
+        <label class="pokemon-card" for="chooseCharmander">
+          <span class="pokemon-ball">
+            <img class="pokeball-art" src="images/pokeball.png" alt="">
+            <img class="emerging-pokemon" src="images/charmander-animated-sprite-front.gif" alt="">
+          </span>
+          <span class="pokemon-select-name">Charmander</span>
+          <span class="pokemon-type fire-type">Fire type</span>
+        </label>
+        <label class="pokemon-card" for="chooseSquirtle">
+          <span class="pokemon-ball">
+            <img class="pokeball-art" src="images/pokeball.png" alt="">
+            <img class="emerging-pokemon" src="images/squirtle-animated-sprite-front.gif" alt="">
+          </span>
+          <span class="pokemon-select-name">Squirtle</span>
+          <span class="pokemon-type water-type">Water type</span>
+        </label>
       </div>
+      <div class="computer-loading" role="status">
+        <span class="loading-ball"></span>
+        <p>The computer is choosing its Pokémon...</p>
+        <span class="loading-dots">•••</span>
+      </div>
+    </section>
+
+    <section class="battle-screen">
+      <h1 class="battle-title text-center">Trainer battle!</h1>
+      <p class="battle-subtitle text-center">First to win 2 rounds takes the match.</p>
+      <section class="row justify-content-center text-center mb-4">
+        <div class="col-6 col-md-3">
+          <div class="score-box player-score">
+            <p class="score-label">You</p>
+            <p class="score-number" id="playerScore">0</p>
+            <span class="score-caption">TRAINER</span>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="score-box computer-score">
+            <p class="score-label">Computer</p>
+            <p class="score-number" id="computerScore">0</p>
+            <span class="score-caption">RIVAL</span>
+          </div>
+        </div>
     </section>
 
     <section class="row align-items-center text-center g-3">
       <div class="col-12 col-md-5">
-        <div class="choice-card">
-          <h2 class="h5" id="playerLabel">Player</h2>
+        <div class="choice-card player-card">
+          <div class="trainer-heading">
+            <span class="trainer-dot"></span>
+            <h2 class="h5" id="playerLabel">Player</h2>
+          </div>
+          <img class="pokemon-sprite player-sprite player-bulbasaur" src="images/bulbasaur-animated-sprite-front.gif" alt="Bulbasaur, your battle partner">
+          <img class="pokemon-sprite player-sprite player-charmander" src="images/charmander-animated-sprite-front.gif" alt="Charmander, your battle partner">
+          <img class="pokemon-sprite player-sprite player-squirtle" src="images/squirtle-animated-sprite-front.gif" alt="Squirtle, your battle partner">
+          <img class="attack-effect player-attack player-fire" src="images/fire.png" alt="">
+          <img class="attack-effect player-attack player-grass" src="images/solar.png" alt="">
+          <img class="attack-effect player-attack player-water" src="images/water.png" alt="">
+          <p class="pokemon-name">YOUR POKÉMON <span>READY TO BATTLE</span></p>
+          <p class="move-label">SIGNATURE MOVE:
+            <span class="attack-name player-bulba-move">Solar Beam</span>
+            <span class="attack-name player-charmander-move">Flamethrower</span>
+            <span class="attack-name player-squirtle-move">Hydro Pump</span>
+          </p>
           <img id="playerImg" src="images/mystery.svg" alt="Player choice">
         </div>
       </div>
@@ -51,36 +132,55 @@
         <p class="vs">VS</p>
       </div>
       <div class="col-12 col-md-5">
-        <div class="choice-card">
-          <h2 class="h5">Computer</h2>
+        <div class="choice-card rival-card">
+          <div class="trainer-heading">
+            <span class="trainer-dot"></span>
+            <h2 class="h5">Computer</h2>
+          </div>
+          <img class="pokemon-sprite rival-sprite rival-bulbasaur" src="images/bulbasaur-animated-sprite-front.gif" alt="Bulbasaur, your rival's battle partner">
+          <img class="pokemon-sprite rival-sprite rival-charmander" src="images/charmander-animated-sprite-front.gif" alt="Charmander, your rival's battle partner">
+          <img class="pokemon-sprite rival-sprite rival-squirtle" src="images/squirtle-animated-sprite-front.gif" alt="Squirtle, your rival's battle partner">
+          <img class="attack-effect rival-attack rival-solar" src="images/solar.png" alt="">
+          <img class="attack-effect rival-attack rival-fire" src="images/fire.png" alt="">
+          <img class="attack-effect rival-attack rival-water" src="images/water.png" alt="">
+          <p class="pokemon-name">RIVAL POKÉMON <span>CHOSEN BY COMPUTER</span></p>
+          <p class="move-label">SIGNATURE MOVE:
+            <span class="attack-name rival-solar-move">Solar Beam</span>
+            <span class="attack-name rival-fire-move">Flamethrower</span>
+            <span class="attack-name rival-water-move">Hydro Pump</span>
+          </p>
           <img id="computerImg" src="images/mystery.svg" alt="Computer choice">
         </div>
       </div>
     </section>
 
-    <p class="round-result text-center my-4" id="roundResult">Pick rock, paper or scissors to start.</p>
+    <p class="round-result text-center my-4" id="roundResult">Pick your move to start the battle!</p>
 
+    <h2 class="move-heading text-center">Choose your move</h2>
     <section class="row justify-content-center g-2 text-center" id="choiceButtons">
       <div class="col-12 col-sm-4 col-md-3">
-        <button class="btn btn-choice w-100" id="rockBtn" onclick="playRound('Rock')">Rock</button>
+        <button class="btn btn-choice rock-choice w-100" id="rockBtn" onclick="playRound('Bulbasaur')"><img src="images/bulbasaur.png" alt="">Bulbasaur</button>
       </div>
       <div class="col-12 col-sm-4 col-md-3">
-        <button class="btn btn-choice w-100" id="paperBtn" onclick="playRound('Paper')">Paper</button>
+        <button class="btn btn-choice paper-choice w-100" id="paperBtn" onclick="playRound('Charmander')"><img src="images/charmander.png" alt="">Charmander</button>
       </div>
       <div class="col-12 col-sm-4 col-md-3">
-        <button class="btn btn-choice w-100" id="scissorsBtn" onclick="playRound('Scissors')">Scissors</button>
+        <button class="btn btn-choice scissors-choice w-100" id="scissorsBtn" onclick="playRound('Squirtle')"><img src="images/squirtle.png" alt="">Squirtle</button>
       </div>
     </section>
 
     <section class="win-banner text-center d-none" id="winBanner">
+      <img class="winner-pikachu happy-pikachu" src="images/happypikachu.png" alt="Happy Pikachu celebrating your win">
+      <img class="winner-pikachu sad-pikachu" src="images/sadpikachu.png" alt="Sad Pikachu after the computer wins">
       <h2 id="winMessage">Series over!</h2>
       <button class="btn btn-reset" id="resetBtn" onclick="resetGame()" class="btn btn-primary">Play Again</button>
     </section>
 
+    </section>
   </main>
 
   <footer class="site-footer text-center">
-    <p>Monthly Website #3</p>
+    <p>TRAINER BATTLE • ROCK, PAPER, SCISSORS</p>
   </footer>
 
   <script src="script.js"></script>
