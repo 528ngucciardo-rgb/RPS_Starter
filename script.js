@@ -87,6 +87,7 @@ function resetGame() {
 
     playerWins= 0;
     computerWins = 0;
+    roundNumber = 0;
 
     document.getElementById('playerScore').textContent = 0;
     document.getElementById('computerScore').textContent = 0;
@@ -101,3 +102,9 @@ function resetGame() {
 
     document.body.style.backgroundColor = "";
 }
+
+playerWins = 0;
+computerWins = 0;
+
+roundNumber = 0;
+document.getElementById('roundHistory').innerHTML = "";

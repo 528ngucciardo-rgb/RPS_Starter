@@ -699,7 +699,7 @@ main.container {
 
 .battle-screen .player-sprite {
   display: none;
-  animation: player-lunge 1.65s 2.2s ease-in-out infinite;
+  animation: none;
 }
 
 #chooseBulbasaur:checked ~ .battle-screen .player-bulbasaur,
@@ -720,11 +720,12 @@ main.container {
 
 .pokemon-sprite {
   position: relative;
+  transition: opacity 650ms ease, transform 650ms ease;
 }
 
 .rival-sprite {
   display: none;
-  animation: rival-lunge 1.65s 2.2s ease-in-out infinite;
+  animation: none;
 }
 
 .rival-bulbasaur {
@@ -755,7 +756,7 @@ main.container {
 .player-attack {
   display: none;
   right: -15%;
-  animation: player-blast 1.65s 2.2s ease-in-out infinite;
+  animation: none;
 }
 
 #chooseCharmander:checked ~ .battle-screen .player-fire,
@@ -778,7 +779,34 @@ main.container {
   display: none;
   left: -15%;
   transform: scaleX(-1);
-  animation: rival-blast 1.65s 2.2s ease-in-out infinite;
+  animation: none;
+}
+
+.battle-screen.attack-active .player-sprite {
+  animation: player-lunge 1.65s ease-in-out 1;
+}
+
+.battle-screen.attack-active .rival-sprite {
+  animation: rival-lunge 1.65s ease-in-out 1;
+}
+
+.battle-screen.attack-active .player-attack {
+  animation: player-blast 1.65s ease-in-out 1;
+}
+
+.battle-screen.attack-active .rival-attack {
+  animation: rival-blast 1.65s ease-in-out 1;
+}
+
+.pokemon-lost .pokemon-sprite {
+  opacity: 0;
+  transform: translateY(14px) scale(0.65);
+  transition: opacity 650ms ease, transform 650ms ease;
+}
+
+.btn-choice:disabled {
+  cursor: wait;
+  opacity: 0.6;
 }
 
 .rival-solar {
