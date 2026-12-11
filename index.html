@@ -54,7 +54,7 @@
       <h1 class="screen-title">Pick your Pokémon!</h1>
       <p class="screen-subtitle">Hover over a Poké Ball to meet your new battle buddy.</p>
       <div class="pokemon-select-row">
-        <label class="pokemon-card" for="chooseBulbasaur">
+        <label class="pokemon-card" for="chooseBulbasaur" data-cry="bulbasaurCry">
           <span class="pokemon-ball">
             <img class="pokeball-art" src="images/pokeball.png" alt="">
             <img class="emerging-pokemon" src="images/bulbasaur-animated-sprite-front.gif" alt="">
@@ -62,7 +62,7 @@
           <span class="pokemon-select-name">Bulbasaur</span>
           <span class="pokemon-type grass-type">Grass type</span>
         </label>
-        <label class="pokemon-card" for="chooseCharmander">
+        <label class="pokemon-card" for="chooseCharmander" data-cry="charmanderCry">
           <span class="pokemon-ball">
             <img class="pokeball-art" src="images/pokeball.png" alt="">
             <img class="emerging-pokemon" src="images/charmander-animated-sprite-front.gif" alt="">
@@ -70,7 +70,7 @@
           <span class="pokemon-select-name">Charmander</span>
           <span class="pokemon-type fire-type">Fire type</span>
         </label>
-        <label class="pokemon-card" for="chooseSquirtle">
+        <label class="pokemon-card" for="chooseSquirtle" data-cry="squirtleCry">
           <span class="pokemon-ball">
             <img class="pokeball-art" src="images/pokeball.png" alt="">
             <img class="emerging-pokemon" src="images/squirtle-animated-sprite-front.gif" alt="">
@@ -79,6 +79,15 @@
           <span class="pokemon-type water-type">Water type</span>
         </label>
       </div>
+      <audio id="bulbasaurCry" preload="none" hidden>
+        <source src="images/001-bulbasaur.mp3" type="audio/mpeg">
+      </audio>
+      <audio id="charmanderCry" preload="none" hidden>
+        <source src="images/004-charmander.mp3" type="audio/mpeg">
+      </audio>
+      <audio id="squirtleCry" preload="none" hidden>
+        <source src="images/007-squirtle.mp3" type="audio/mpeg">
+      </audio>
       <div class="computer-loading" role="status">
         <span class="loading-ball"></span>
         <p>The computer is choosing its Pokémon...</p>
@@ -154,9 +163,9 @@
       </div>
     </section>
 
-    <p class="round-result text-center my-4" id="roundResult">Pick your move to start the battle!</p>
+    <p class="round-result text-center my-4" id="roundResult">Choose a Pokémon to play Round 1 automatically.</p>
 
-    <h2 class="move-heading text-center">Choose your Pokemon</h2>
+    <h2 class="move-heading text-center">Choose your next Pokémon</h2>
     <section class="row justify-content-center g-2 text-center" id="choiceButtons">
       <div class="col-12 col-sm-4 col-md-3">
         <button class="btn btn-choice rock-choice w-100" id="rockBtn" onclick="playRound('Bulbasaur')"><img src="images/bulbasaur.png" alt="">Bulbasaur</button>

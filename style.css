@@ -743,19 +743,32 @@ main.container {
 }
 
 .attack-effect {
+  --attack-distance: clamp(140px, 31vw, 400px);
+
   position: absolute;
-  z-index: 2;
-  top: 43%;
+  z-index: 5;
+  top: 29%;
   width: 70%;
-  height: 95px;
+  height: 80px;
   object-fit: contain;
   opacity: 0;
   pointer-events: none;
 }
 
+.player-fire,
+.rival-fire {
+  --attack-distance: clamp(150px, 29vw, 380px);
+}
+
+.battle-screen.attack-active .choice-card {
+  overflow: visible;
+}
+
 .player-attack {
   display: none;
-  right: -15%;
+  right: auto;
+  left: 50%;
+  transform-origin: left center;
   animation: none;
 }
 
@@ -777,8 +790,10 @@ main.container {
 
 .rival-attack {
   display: none;
-  left: -15%;
+  right: auto;
+  left: 50%;
   transform: scaleX(-1);
+  transform-origin: left center;
   animation: none;
 }
 
@@ -936,22 +951,22 @@ body[style*="#ff0000"] .sad-pikachu {
 @keyframes player-blast {
   0%, 35%, 75%, 100% {
     opacity: 0;
-    transform: translateX(-20px) scale(0.6);
+    transform: translateX(0) scale(0.6);
   }
   45%, 62% {
     opacity: 0.92;
-    transform: translateX(35px) scale(1);
+    transform: translateX(var(--attack-distance)) scale(1);
   }
 }
 
 @keyframes rival-blast {
   0%, 48%, 87%, 100% {
     opacity: 0;
-    transform: scaleX(-1) translateX(-20px) scale(0.6);
+    transform: scaleX(-1) translateX(0) scale(0.6);
   }
   58%, 75% {
     opacity: 0.92;
-    transform: scaleX(-1) translateX(35px) scale(1);
+    transform: scaleX(-1) translateX(var(--attack-distance)) scale(1);
   }
 }
 
