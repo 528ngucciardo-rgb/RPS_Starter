@@ -35,6 +35,7 @@ let computerWins = 0
 let roundNumber = 0
 let firstRoundStarted = false
 let roundInProgress = false
+let previousComputerChoice = null
 let faintTimer
 let finishRoundTimer
 
@@ -84,22 +85,17 @@ function playRound (playerChoice){
     console.log("Player has picked: "+ playerChoice);
 
     //Get computers choice
-    let randomNumber = Math.floor(Math.random() * 3)
-    let computerChoice 
-
-    if(randomNumber === 0){
-
-        computerChoice = 'Bulbasaur';
-        } else if(randomNumber ===1){
-            computerChoice = 'Charmander';
-        } else {
-            computerChoice = 'Squirtle';
-        }
-        console.log("Computers choice: " + computerChoice);
+    const computerChoices = ['Bulbasaur', 'Charmander', 'Squirtle']
+    const availableChoices = computerChoices.filter(function (choice) {
+        return choice !== previousComputerChoice
+    })
+    const computerChoice = availableChoices[Math.floor(Math.random() * availableChoices.length)]
+    previousComputerChoice = computerChoice
+    console.log("Computers choice: " + computerChoice);
 
 //Show choices as images on screen
-document.getElementById('playerImg').src = "images/" + playerChoice + ".png";
-document.getElementById('computerImg').src = "images/" + computerChoice + ".png";
+document.getElementById('playerImg').src = "images/" + playerChoice.toLowerCase() + ".png";
+document.getElementById('computerImg').src = "images/" + computerChoice.toLowerCase() + ".png";
 
 void battleScreen.offsetWidth
 battleScreen.classList.add('attack-active')
@@ -169,6 +165,7 @@ function resetGame() {
     window.clearTimeout(faintTimer)
     window.clearTimeout(finishRoundTimer)
     roundInProgress = false
+    previousComputerChoice = null
     playerWins= 0;
     computerWins = 0;
     roundNumber = 0
