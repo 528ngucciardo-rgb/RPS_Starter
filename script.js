@@ -33,6 +33,7 @@ document.querySelectorAll('.pokemon-card').forEach(function (card) {
 let playerWins = 0
 let computerWins = 0
 let roundNumber = 0
+let battleHistory = []
 let firstRoundStarted = false
 let roundInProgress = false
 let previousComputerChoice = null
@@ -42,11 +43,36 @@ let finishRoundTimer
 const battleScreen = document.querySelector('.battle-screen')
 const playerCard = document.querySelector('.player-card')
 const rivalCard = document.querySelector('.rival-card')
+const historyList = document.getElementById('historyList')
+const historyPanel = document.getElementById('historyPanel')
 
 function setChoiceButtonsDisabled(disabled) {
     document.querySelectorAll('#choiceButtons button').forEach(function (button) {
         button.disabled = disabled
     })
+}
+
+function showBattleHistory() {
+    historyList.innerHTML = ''
+
+    battleHistory.forEach(function (result) {
+        const historyItem = document.createElement('li')
+        historyItem.textContent = result
+        historyList.appendChild(historyItem)
+    })
+
+    historyPanel.classList.remove('d-none')
+}
+
+function saveBattleHistory(winner) {
+    const roundWinner = winner === 'player' ? 'Player' : 'Computer'
+    const matchScore = winner === 'player'
+        ? `${playerWins}-${computerWins}`
+        : `${computerWins}-${playerWins}`
+    battleHistory.push(
+        `Round ${battleHistory.length + 1}: ${roundWinner} wins ${matchScore}`
+    )
+    showBattleHistory()
 }
 
 document.querySelectorAll('.pokemon-pick').forEach(function (pick) {
@@ -147,11 +173,13 @@ finishRoundTimer = window.setTimeout(function () {
         document.getElementById('winBanner').classList.remove('d-none');
         document.getElementById('choiceButtons').classList.add('d-none');
         document.body.style.backgroundColor = "#00ff00";
+        saveBattleHistory('player')
     } else if (computerWins === 2) {
         document.getElementById('winMessage').textContent = "Computer wins the series!";
         document.getElementById('winBanner').classList.remove('d-none');
         document.getElementById('choiceButtons').classList.add('d-none');
         document.body.style.backgroundColor = "#ff0000";
+        saveBattleHistory('computer')
     } else {
         setChoiceButtonsDisabled(false)
     }
@@ -161,7 +189,6 @@ finishRoundTimer = window.setTimeout(function () {
 
 //Play again
 function resetGame() {
-
     window.clearTimeout(faintTimer)
     window.clearTimeout(finishRoundTimer)
     roundInProgress = false

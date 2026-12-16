@@ -1783,3 +1783,77 @@ img#playerImg[src$="pokeball.svg"],
 img#computerImg[src$="pokeball.svg"] {
   content: url("images/pokeball2.png");
 }
+
+.battle-history {
+  margin: 22px 0;
+  padding: 16px 20px;
+  border: 3px solid #283c32;
+  border-radius: 12px;
+  background: #fff7db;
+  box-shadow: 5px 5px 0 rgba(26, 47, 35, 0.62);
+  color: #26352e;
+}
+
+.battle-history h2 {
+  margin: 0 0 8px;
+  font-size: clamp(1rem, 3vw, 1.35rem);
+}
+
+.battle-history ul {
+  margin: 0;
+  padding-left: 1.75rem;
+}
+
+.battle-history li {
+  padding: 6px 0;
+  font-weight: 700;
+}
+
+.battle-history li + li {
+  border-top: 1px dashed rgba(40, 60, 50, 0.4);
+}
+
+/* Battle History */
+.battle-history {
+    max-width: 650px;
+    margin: 35px auto;
+    padding: 25px;
+    background: #172b4d;
+    border: 2px solid #f5c542;
+    border-radius: 15px;
+    color: white;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.battle-history h2 {
+    margin-bottom: 20px;
+    color: #f5c542;
+    font-size: 1.7rem;
+    font-weight: bold;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.battle-history ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.battle-history li {
+    padding: 12px 15px;
+    margin-bottom: 10px;
+    background: #243e65;
+    border-left: 4px solid #f5c542;
+    border-radius: 6px;
+    font-size: 1rem;
+    color: #f1f5f9;
+}
+
+.battle-history li:last-child {
+    margin-bottom: 0;
+}
+
+.battle-history.d-none {
+    display: none;
+}
