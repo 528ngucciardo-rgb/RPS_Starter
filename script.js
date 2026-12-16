@@ -3,7 +3,7 @@
 let playerName = prompt("What is your name?");
 
 if(playerName === "" || playerName === null) {
-    playerName = "Little Boy";
+    playerName = "Trainer";
 }
 
 document.getElementById('greeting').textContent = "Welcome, " + playerName + "!";
@@ -178,8 +178,8 @@ function resetGame() {
     document.getElementById('playerScore').textContent = 0;
     document.getElementById('computerScore').textContent = 0;
 
-    document.getElementById('playerImg').src = "images/mystery.svg";
-    document.getElementById('computerImg').src = "images/mystery.svg";
+    document.getElementById('playerImg').src = "images/pokeball.svg";
+    document.getElementById('computerImg').src = "images/pokeball.svg";
 
     document.getElementById('roundResult').textContent = "Choose your next Pokémon!";
 
