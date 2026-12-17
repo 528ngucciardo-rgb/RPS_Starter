@@ -113,18 +113,6 @@ main.container {
   box-shadow: 0 5px 16px rgba(25, 57, 84, 0.14);
 }
 
-.score-box::before {
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: 6px;
-  background: var(--blue);
-  content: "";
-}
-
-.computer-score::before {
-  background: var(--red);
-}
-
 .score-label {
   margin: 0;
   color: var(--soft-ink);
@@ -1219,10 +1207,6 @@ main.container {
   box-shadow: none;
 }
 
-.score-box::before {
-  width: 4px;
-}
-
 .score-label {
   color: rgba(255, 255, 255, 0.62);
 }
@@ -1477,42 +1461,41 @@ main.container {
 }
 
 .score-box {
-  display: grid;
-  grid-template: auto auto / 1fr auto;
+  display: flex;
+  width: clamp(150px, 18vw, 190px);
+  aspect-ratio: 1;
+  min-height: 0;
+  margin-inline: auto;
+  flex-direction: column;
   align-items: center;
-  min-height: 88px;
-  padding: 12px 18px;
+  justify-content: center;
+  padding: 18px;
   border-color: rgba(255, 255, 255, 0.16);
-  border-radius: 18px;
-  text-align: left;
+  border-radius: 50%;
+  text-align: center;
 }
 
 .score-label {
-  grid-column: 1;
-  grid-row: 1;
+  margin-bottom: 2px;
   font-size: 0.76rem;
   letter-spacing: 0.08em;
 }
 
 .score-caption {
-  grid-column: 1;
-  grid-row: 2;
+  margin-top: 2px;
   font-size: 0.56rem;
 }
 
 .score-number {
-  grid-column: 2;
-  grid-row: 1 / span 2;
-  margin-left: 12px;
-  font-size: clamp(2rem, 5vw, 3rem);
-}
-
-.player-score::before {
-  background: #64df78;
-}
-
-.computer-score::before {
-  background: #ff7461;
+  display: block;
+  width: auto;
+  height: auto;
+  margin: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  font-size: clamp(2.2rem, 6vw, 3.2rem);
+  line-height: 1;
 }
 
 @media (max-width: 600px) {
@@ -1694,7 +1677,7 @@ main.container {
 
 .score-box {
   border: 2px solid #526459;
-  border-radius: 8px;
+  border-radius: 50%;
   box-shadow: none;
 }
 
