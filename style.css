@@ -1,3 +1,9 @@
+@font-face {
+  font-family: "Pokemon Classic";
+  src: url("images/Pokemon Classic.ttf") format("truetype");
+  font-display: swap;
+}
+
 :root {
   --navy: #14365d;
   --blue: #287cb5;
@@ -1839,4 +1845,610 @@ img#computerImg[src$="pokeball.svg"] {
 
 .battle-history.d-none {
     display: none;
+}
+
+/* Mobile Pokémon Red/Blue-inspired layout */
+@media (max-width: 767.98px) {
+  :root {
+    --mobile-ink: #253329;
+    --mobile-paper: #f4efd8;
+    --mobile-paper-dark: #ddd7bd;
+    --mobile-line: #2f3b32;
+  }
+
+  body {
+    position: relative;
+    isolation: isolate;
+    min-width: 320px;
+    background: #cbd0c3;
+    color: var(--mobile-ink);
+    font-family: "Pokemon Classic", "Lucida Console", "Courier New", monospace;
+  }
+
+  button,
+  input {
+    font-family: "Pokemon Classic", "Lucida Console", "Courier New", monospace;
+  }
+
+  body::before {
+    position: fixed;
+    z-index: -2;
+    inset: 0;
+    background:
+      linear-gradient(rgba(244, 239, 216, 0.22), rgba(244, 239, 216, 0.22)),
+      url("images/monochrome.png") center center / cover;
+    content: "";
+    filter: contrast(1.12);
+    transform: scale(1.02);
+  }
+
+  body::after {
+    position: fixed;
+    z-index: -1;
+    inset: 0;
+    background:
+      repeating-linear-gradient(
+        0deg,
+        rgba(37, 51, 41, 0.035) 0,
+        rgba(37, 51, 41, 0.035) 1px,
+        transparent 1px,
+        transparent 4px
+      );
+    content: "";
+    pointer-events: none;
+  }
+
+  .site-nav {
+    display: none;
+  }
+
+  main.container {
+    width: 100%;
+    max-width: none;
+    margin: 0 auto !important;
+    padding: 10px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .welcome-screen,
+  .selection-screen {
+    padding: 16px 10px 18px;
+    border: 4px solid var(--mobile-line);
+    border-radius: 0;
+    background: var(--mobile-paper);
+    box-shadow:
+      4px 4px 0 var(--mobile-paper-dark),
+      8px 8px 0 rgba(37, 51, 41, 0.78);
+  }
+
+  .welcome-screen .hero {
+    padding: 10px 4px 16px;
+    color: var(--mobile-ink);
+    text-shadow: none;
+  }
+
+  .eyebrow {
+    margin-bottom: 7px;
+    color: #705b42;
+    font-size: 0.62rem;
+    letter-spacing: 0.18em;
+  }
+
+  .hero h1,
+  .screen-title,
+  .battle-title {
+    color: var(--mobile-ink);
+    font-family: "Pokemon Classic", "Lucida Console", "Courier New", monospace;
+    font-size: clamp(1.45rem, 7vw, 2.1rem);
+    font-weight: 900;
+    line-height: 1.15;
+    letter-spacing: -0.09em;
+    text-transform: uppercase;
+  }
+
+  .hero .lead,
+  .screen-subtitle,
+  .battle-subtitle {
+    color: #59675d;
+    font-size: 0.78rem;
+    line-height: 1.5;
+  }
+
+  .starter-line {
+    max-width: none;
+    gap: 2px;
+    margin: 10px auto 18px;
+    padding: 12px 4px 8px;
+    border: 3px solid var(--mobile-line);
+    border-radius: 0;
+    background: var(--mobile-paper-dark);
+    box-shadow: inset 0 0 0 3px var(--mobile-paper);
+  }
+
+  .starter-figure {
+    width: 33.333%;
+    color: var(--mobile-ink);
+    font-size: clamp(0.55rem, 2.7vw, 0.72rem);
+    letter-spacing: 0.04em;
+  }
+
+  .starter-figure img {
+    max-width: 112px;
+    height: clamp(96px, 30vw, 128px);
+    object-fit: contain;
+    filter: none;
+    image-rendering: pixelated;
+    animation: none;
+  }
+
+  .starter-figure:nth-child(1) img {
+    content: url("images/pixelbulbasaur-monochrome.png");
+  }
+
+  .starter-figure:nth-child(2) img {
+    content: url("images/pixelcharmander-monochrome.png");
+  }
+
+  .starter-figure:nth-child(3) img {
+    content: url("images/pixelsquirtle-monochrome.png");
+  }
+
+  .start-button {
+    display: block;
+    width: min(100%, 310px);
+    margin: 0 auto;
+    padding: 13px 22px;
+    border: 3px solid var(--mobile-line);
+    border-radius: 0;
+    background: var(--mobile-paper);
+    color: var(--mobile-ink);
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    box-shadow: 4px 4px 0 #9a957f;
+  }
+
+  .start-button:hover {
+    transform: none;
+    box-shadow: 2px 2px 0 #9a957f;
+  }
+
+  .selection-screen {
+    padding-top: 20px;
+  }
+
+  .screen-subtitle {
+    margin: 8px 0 16px;
+  }
+
+  .pokemon-select-row {
+    width: 100%;
+    gap: 5px;
+    margin: 0;
+  }
+
+  .pokemon-card {
+    width: 33.333%;
+    flex: 0 0 33.333%;
+    padding: 9px 3px 12px;
+    border: 3px solid var(--mobile-line);
+    border-radius: 0;
+    background: var(--mobile-paper-dark);
+    overflow: hidden;
+    transition: flex-basis 220ms steps(4, end), width 220ms steps(4, end);
+  }
+
+  .pokemon-card:hover {
+    transform: none;
+    border-color: var(--mobile-line);
+    background: var(--mobile-paper-dark);
+    box-shadow: inset 0 0 0 2px var(--mobile-paper);
+  }
+
+  .pokemon-ball {
+    width: clamp(82px, 26vw, 112px);
+    height: clamp(82px, 26vw, 112px);
+  }
+
+  .pokemon-card .pokeball-art {
+    content: url("images/pixelball-monochrome.png");
+    opacity: 1;
+    transform: none;
+  }
+
+  .pokemon-card .emerging-pokemon {
+    opacity: 0;
+    transform: none;
+    image-rendering: pixelated;
+  }
+
+  .pokemon-card[for="chooseBulbasaur"] .emerging-pokemon {
+    content: url("images/pixelbulbasaur-monochrome.png");
+  }
+
+  .pokemon-card[for="chooseCharmander"] .emerging-pokemon {
+    content: url("images/pixelcharmander-monochrome.png");
+  }
+
+  .pokemon-card[for="chooseSquirtle"] .emerging-pokemon {
+    content: url("images/pixelsquirtle-monochrome.png");
+  }
+
+  .pokemon-select-name {
+    margin-top: 4px;
+    color: var(--mobile-ink);
+    font-size: clamp(0.58rem, 2.7vw, 0.73rem);
+  }
+
+  #chooseBulbasaur:checked ~ .selection-screen .pokemon-card[for="chooseBulbasaur"],
+  #chooseCharmander:checked ~ .selection-screen .pokemon-card[for="chooseCharmander"],
+  #chooseSquirtle:checked ~ .selection-screen .pokemon-card[for="chooseSquirtle"] {
+    width: 74%;
+    flex-basis: 74%;
+    padding-right: 10px;
+    padding-left: 10px;
+  }
+
+  #chooseBulbasaur:checked ~ .selection-screen .pokemon-card:not([for="chooseBulbasaur"]),
+  #chooseCharmander:checked ~ .selection-screen .pokemon-card:not([for="chooseCharmander"]),
+  #chooseSquirtle:checked ~ .selection-screen .pokemon-card:not([for="chooseSquirtle"]) {
+    width: 13%;
+    flex-basis: 13%;
+    padding-right: 2px;
+    padding-left: 2px;
+  }
+
+  #chooseBulbasaur:checked ~ .selection-screen .pokemon-card:not([for="chooseBulbasaur"]) .pokemon-select-name,
+  #chooseBulbasaur:checked ~ .selection-screen .pokemon-card:not([for="chooseBulbasaur"]) .pokemon-type,
+  #chooseCharmander:checked ~ .selection-screen .pokemon-card:not([for="chooseCharmander"]) .pokemon-select-name,
+  #chooseCharmander:checked ~ .selection-screen .pokemon-card:not([for="chooseCharmander"]) .pokemon-type,
+  #chooseSquirtle:checked ~ .selection-screen .pokemon-card:not([for="chooseSquirtle"]) .pokemon-select-name,
+  #chooseSquirtle:checked ~ .selection-screen .pokemon-card:not([for="chooseSquirtle"]) .pokemon-type {
+    display: none;
+  }
+
+  #chooseBulbasaur:checked ~ .selection-screen .pokemon-card:not([for="chooseBulbasaur"]) .pokemon-ball,
+  #chooseCharmander:checked ~ .selection-screen .pokemon-card:not([for="chooseCharmander"]) .pokemon-ball,
+  #chooseSquirtle:checked ~ .selection-screen .pokemon-card:not([for="chooseSquirtle"]) .pokemon-ball {
+    width: 54px;
+    height: 54px;
+  }
+
+  #chooseBulbasaur:checked ~ .selection-screen .pokemon-card[for="chooseBulbasaur"] .pokemon-ball,
+  #chooseCharmander:checked ~ .selection-screen .pokemon-card[for="chooseCharmander"] .pokemon-ball,
+  #chooseSquirtle:checked ~ .selection-screen .pokemon-card[for="chooseSquirtle"] .pokemon-ball {
+    width: clamp(112px, 34vw, 150px);
+    height: clamp(112px, 34vw, 150px);
+  }
+
+  .pokemon-type {
+    padding: 3px 5px;
+    border: 2px solid var(--mobile-line);
+    background: var(--mobile-paper);
+    color: var(--mobile-ink);
+    font-size: clamp(0.43rem, 2vw, 0.54rem);
+  }
+
+  #chooseBulbasaur:checked ~ .selection-screen .pokemon-card[for="chooseBulbasaur"],
+  #chooseCharmander:checked ~ .selection-screen .pokemon-card[for="chooseCharmander"],
+  #chooseSquirtle:checked ~ .selection-screen .pokemon-card[for="chooseSquirtle"] {
+    border-color: #7d3f33;
+    background: #fffaf0;
+    box-shadow:
+      inset 0 0 0 2px #7d3f33,
+      4px 4px 0 #7d3f33;
+  }
+
+  .computer-loading {
+    margin-top: 17px;
+    color: var(--mobile-ink);
+    font-size: 0.72rem;
+  }
+
+  .selection-screen::after {
+    display: none;
+  }
+
+  .battle-title {
+    margin-top: 10px;
+    color: var(--mobile-paper);
+    text-shadow: 2px 2px 0 var(--mobile-line);
+  }
+
+  .battle-subtitle {
+    margin-bottom: 14px;
+    color: var(--mobile-paper);
+    text-shadow: 1px 1px 0 var(--mobile-line);
+  }
+
+  .battle-screen > .row.justify-content-center.text-center.mb-4 {
+    gap: 7px;
+    margin: 14px auto 16px !important;
+    padding: 30px 8px 10px;
+    border: 4px solid var(--mobile-line);
+    border-radius: 0;
+    background: var(--mobile-paper);
+    box-shadow:
+      4px 4px 0 var(--mobile-paper-dark),
+      8px 8px 0 rgba(37, 51, 41, 0.72);
+  }
+
+  .battle-screen > .row.justify-content-center.text-center.mb-4::before {
+    color: #705b42;
+  }
+
+  .battle-screen > .row.justify-content-center.text-center.mb-4::after {
+    width: 34px;
+    height: 34px;
+    border: 2px solid var(--mobile-line);
+    border-radius: 0;
+    background: #7d3f33;
+  }
+
+  .battle-screen > .row.justify-content-center.text-center.mb-4 > div {
+    width: 43%;
+    flex-basis: 43%;
+  }
+
+  .score-box {
+    width: clamp(112px, 36vw, 150px);
+    border: 3px solid var(--mobile-line);
+    border-radius: 0;
+    background: var(--mobile-paper-dark);
+    box-shadow: inset 0 0 0 3px var(--mobile-paper);
+  }
+
+  .score-label,
+  .score-caption {
+    color: #59675d;
+  }
+
+  .score-number {
+    color: var(--mobile-ink);
+  }
+
+  .battle-screen > .row.align-items-center {
+    flex-wrap: nowrap;
+    gap: 0;
+    margin: 0;
+  }
+
+  .battle-screen > .row.align-items-center > div {
+    padding-right: 3px;
+    padding-left: 3px;
+  }
+
+  .battle-screen > .row.align-items-center > .col-12.col-md-5 {
+    width: 42%;
+    flex: 0 0 42%;
+  }
+
+  .battle-screen > .row.align-items-center > .col-12.col-md-2 {
+    width: 16%;
+    flex: 0 0 16%;
+  }
+
+  .choice-card {
+    min-height: 235px;
+    padding: 10px 5px 12px;
+    border: 4px solid var(--mobile-line);
+    border-radius: 0;
+    background: var(--mobile-paper);
+    box-shadow: 5px 5px 0 rgba(37, 51, 41, 0.65);
+  }
+
+  .choice-card::after {
+    display: none;
+  }
+
+  .trainer-heading h2 {
+    color: var(--mobile-ink);
+    font-size: 0.66rem;
+  }
+
+  .trainer-dot {
+    width: 8px;
+    height: 8px;
+    border-color: var(--mobile-paper);
+    background: var(--mobile-line);
+    box-shadow: 0 0 0 1px var(--mobile-line);
+  }
+
+  .pokemon-sprite {
+    width: clamp(76px, 23vw, 104px);
+    height: clamp(90px, 28vw, 116px);
+    margin-top: 5px;
+    object-fit: contain;
+    image-rendering: pixelated;
+  }
+
+  .player-bulbasaur,
+  .rival-bulbasaur {
+    content: url("images/pixelbulbasaur-monochrome.png");
+  }
+
+  .player-charmander,
+  .rival-charmander {
+    content: url("images/pixelcharmander-monochrome.png");
+  }
+
+  .player-squirtle,
+  .rival-squirtle {
+    content: url("images/pixelsquirtle-monochrome.png");
+  }
+
+  .pokemon-name {
+    margin-top: 2px;
+    color: var(--mobile-ink);
+    font-size: clamp(0.46rem, 2vw, 0.58rem);
+  }
+
+  .pokemon-name span,
+  .move-label {
+    font-size: clamp(0.38rem, 1.8vw, 0.48rem);
+  }
+
+  .choice-card img#playerImg,
+  .choice-card img#computerImg {
+    width: 54px;
+    height: 54px;
+    padding: 7px;
+    border: 3px solid var(--mobile-line);
+    border-radius: 0;
+    background: var(--mobile-paper-dark);
+    image-rendering: pixelated;
+  }
+
+  #playerImg[src*="pokeball"],
+  #computerImg[src*="pokeball"] {
+    content: url("images/pixelball-monochrome.png");
+  }
+
+  #playerImg[src*="bulbasaur.png"],
+  #computerImg[src*="bulbasaur.png"] {
+    content: url("images/pixelbulbasaur-monochrome.png");
+  }
+
+  #playerImg[src*="charmander.png"],
+  #computerImg[src*="charmander.png"] {
+    content: url("images/pixelcharmander-monochrome.png");
+  }
+
+  #playerImg[src*="squirtle.png"],
+  #computerImg[src*="squirtle.png"] {
+    content: url("images/pixelsquirtle-monochrome.png");
+  }
+
+  .vs {
+    color: var(--mobile-paper);
+    font-size: 0.72rem;
+    text-shadow: 1px 1px 0 var(--mobile-line);
+  }
+
+  .round-result {
+    min-height: 58px;
+    margin: 14px 0 12px !important;
+    padding: 10px;
+    border: 3px solid var(--mobile-line);
+    border-radius: 0;
+    background: var(--mobile-paper);
+    box-shadow: 5px 5px 0 rgba(37, 51, 41, 0.65);
+    color: var(--mobile-ink);
+    font-size: 0.72rem;
+  }
+
+  .move-heading {
+    margin: 16px 0 10px;
+    color: var(--mobile-paper);
+    font-size: 0.68rem;
+    text-shadow: 1px 1px 0 var(--mobile-line);
+  }
+
+  #choiceButtons {
+    gap: 6px;
+    margin: 0;
+  }
+
+  #choiceButtons > div {
+    width: 33.333%;
+    flex: 0 0 33.333%;
+    padding: 0 3px;
+  }
+
+  .btn-choice {
+    min-height: 74px;
+    flex-direction: column;
+    gap: 4px;
+    padding: 7px 3px;
+    border: 3px solid var(--mobile-line);
+    border-radius: 0;
+    background: var(--mobile-paper);
+    color: var(--mobile-ink);
+    font-size: clamp(0.55rem, 2.5vw, 0.68rem);
+    box-shadow: 4px 4px 0 rgba(37, 51, 41, 0.65);
+  }
+
+  .btn-choice:hover,
+  .btn-choice:focus-visible {
+    transform: none;
+    background: var(--mobile-paper);
+    color: var(--mobile-ink);
+    box-shadow: 2px 2px 0 rgba(37, 51, 41, 0.65);
+  }
+
+  .btn-choice img {
+    width: 39px;
+    height: 39px;
+    padding: 2px;
+    border: 1px solid var(--mobile-line);
+    border-radius: 0;
+    background: var(--mobile-paper-dark);
+    image-rendering: pixelated;
+  }
+
+  #rockBtn img {
+    content: url("images/pixelbulbasaur-monochrome.png");
+  }
+
+  #paperBtn img {
+    content: url("images/pixelcharmander-monochrome.png");
+  }
+
+  #scissorsBtn img {
+    content: url("images/pixelsquirtle-monochrome.png");
+  }
+
+  .win-banner {
+    margin-top: 16px;
+    padding: 18px 12px;
+    border: 4px solid var(--mobile-line);
+    border-radius: 0;
+    background: var(--mobile-paper);
+    box-shadow: 6px 6px 0 rgba(37, 51, 41, 0.65);
+  }
+
+  .winner-pikachu {
+    width: min(180px, 65%);
+    image-rendering: pixelated;
+  }
+
+  .happy-pikachu {
+    content: url("images/happypikachu-monochrome.png");
+  }
+
+  .sad-pikachu {
+    content: url("images/sadpikachu-monochrome.png");
+  }
+
+  .btn-reset {
+    border: 3px solid var(--mobile-line);
+    border-radius: 0;
+    background: #7d3f33;
+    color: var(--mobile-paper);
+  }
+
+  .battle-history {
+    margin: 16px 0;
+    padding: 14px 12px;
+    border: 4px solid var(--mobile-line);
+    border-radius: 0;
+    background: var(--mobile-paper);
+    box-shadow: 6px 6px 0 rgba(37, 51, 41, 0.65);
+  }
+
+  .battle-history h2 {
+    color: var(--mobile-ink);
+  }
+
+  .battle-history li {
+    background: var(--mobile-paper-dark);
+    border-left-color: var(--mobile-line);
+    color: var(--mobile-ink);
+  }
+
+  .site-footer {
+    display: none;
+  }
 }
