@@ -4,6 +4,12 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: "Pokemon Solid";
+  src: url("images/Pokemon Solid BeFonts.ttf") format("truetype");
+  font-display: swap;
+}
+
 :root {
   --navy: #14365d;
   --blue: #287cb5;
@@ -515,6 +521,10 @@ main.container {
   justify-content: center;
   gap: clamp(8px, 3vw, 30px);
   margin: 0 auto;
+}
+
+.mobile-pokemon-carousel {
+  display: none;
 }
 
 .pokemon-card {
@@ -1095,8 +1105,8 @@ main.container {
 }
 
 .hero h1 {
-  font-size: clamp(2.8rem, 8vw, 6.4rem);
-  line-height: 0.98;
+  font-size: clamp(2.1rem, 5vw, 4.2rem);
+  line-height: 1.12;
   letter-spacing: -0.065em;
 }
 
@@ -1154,7 +1164,7 @@ main.container {
 .screen-title,
 .battle-title {
   color: #fff;
-  font-size: clamp(2rem, 5vw, 3.6rem);
+  font-size: clamp(1.65rem, 4vw, 2.8rem);
   letter-spacing: -0.045em;
 }
 
@@ -1541,7 +1551,8 @@ main.container {
 body,
 button,
 input {
-  font-family: "Lucida Console", "Courier New", monospace;
+  font-family: "Trebuchet MS", Arial, Helvetica, sans-serif;
+  line-height: 1.5;
 }
 
 body {
@@ -1578,9 +1589,12 @@ main.container {
 .screen-title,
 .battle-title {
   color: #233d32;
-  font-family: "Lucida Console", "Courier New", monospace;
-  font-weight: 900;
-  letter-spacing: -0.07em;
+  font-family: "Pokemon Solid", "Lucida Console", "Courier New", monospace;
+  font-weight: 400;
+  line-height: 1.35;
+  letter-spacing: 0.08em;
+  font-kerning: none;
+  font-variant-ligatures: none;
 }
 
 .hero .lead {
@@ -1868,6 +1882,8 @@ img#computerImg[src$="pokeball.svg"] {
   button,
   input {
     font-family: "Pokemon Classic", "Lucida Console", "Courier New", monospace;
+    letter-spacing: 0;
+    line-height: normal;
   }
 
   body::before {
@@ -2024,9 +2040,103 @@ img#computerImg[src$="pokeball.svg"] {
   }
 
   .pokemon-select-row {
+    display: none;
+  }
+
+  .mobile-pokemon-carousel {
+    display: block;
     width: 100%;
-    gap: 5px;
     margin: 0;
+    border: 3px solid var(--mobile-line);
+    background: var(--mobile-paper);
+  }
+
+  .mobile-pokemon-carousel .carousel-inner {
+    min-height: 285px;
+  }
+
+  .mobile-pokemon-carousel .carousel-item {
+    padding: 18px 45px 54px;
+  }
+
+  .pokemon-carousel-card {
+    display: flex;
+    min-height: 210px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 16px;
+    border: 3px solid var(--mobile-line);
+    background: var(--mobile-paper-dark);
+    color: var(--mobile-ink);
+    cursor: pointer;
+  }
+
+  .pokemon-carousel-card img {
+    width: 112px;
+    height: 112px;
+    object-fit: contain;
+    image-rendering: pixelated;
+  }
+
+  .carousel-pokemon-name {
+    font-size: clamp(0.78rem, 3.5vw, 1rem);
+    font-weight: 900;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .carousel-pokemon-type {
+    padding: 3px 7px;
+    border: 2px solid var(--mobile-line);
+    background: var(--mobile-paper);
+    color: var(--mobile-ink);
+    font-size: 0.52rem;
+    font-weight: 900;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .carousel-choose {
+    border-bottom: 2px solid var(--mobile-line);
+    font-size: 0.64rem;
+    font-weight: 900;
+    text-transform: uppercase;
+  }
+
+  .mobile-pokemon-carousel .carousel-control-prev,
+  .mobile-pokemon-carousel .carousel-control-next {
+    width: 42px;
+    opacity: 1;
+  }
+
+  .mobile-pokemon-carousel .carousel-control-prev-icon,
+  .mobile-pokemon-carousel .carousel-control-next-icon {
+    width: 24px;
+    height: 24px;
+    border: 3px solid var(--mobile-line);
+    background-color: var(--mobile-paper);
+    filter: grayscale(1) contrast(2);
+  }
+
+  .mobile-pokemon-carousel .carousel-indicators {
+    bottom: 12px;
+    margin-bottom: 0;
+  }
+
+  .mobile-pokemon-carousel .carousel-indicators [data-bs-target] {
+    width: 14px;
+    height: 14px;
+    margin: 0 5px;
+    border: 2px solid var(--mobile-line);
+    border-radius: 0;
+    background-color: var(--mobile-paper);
+    opacity: 1;
+  }
+
+  .mobile-pokemon-carousel .carousel-indicators .active {
+    background-color: var(--mobile-line);
   }
 
   .pokemon-card {
@@ -2321,6 +2431,21 @@ img#computerImg[src$="pokeball.svg"] {
     content: url("images/pixelsquirtle-monochrome.png");
   }
 
+  .player-fire,
+  .rival-fire {
+    content: url("images/fire-monochrome.png");
+  }
+
+  .player-grass,
+  .rival-solar {
+    content: url("images/solar-monochrome.png");
+  }
+
+  .player-water,
+  .rival-water {
+    content: url("images/water-monochrome.png");
+  }
+
   .vs {
     color: var(--mobile-paper);
     font-size: 0.72rem;
@@ -2430,22 +2555,43 @@ img#computerImg[src$="pokeball.svg"] {
   }
 
   .battle-history {
+    width: 100%;
     margin: 16px 0;
     padding: 14px 12px;
     border: 4px solid var(--mobile-line);
     border-radius: 0;
     background: var(--mobile-paper);
     box-shadow: 6px 6px 0 rgba(37, 51, 41, 0.65);
+    text-align: left;
   }
 
   .battle-history h2 {
+    margin: 0 0 10px;
     color: var(--mobile-ink);
+    font-size: clamp(0.72rem, 3vw, 0.86rem);
+    line-height: 1.35;
+    text-align: center;
+  }
+
+  .battle-history ul {
+    width: 100%;
+    margin: 0;
+    padding: 0;
   }
 
   .battle-history li {
+    margin: 0 0 7px;
+    padding: 8px 10px;
     background: var(--mobile-paper-dark);
     border-left-color: var(--mobile-line);
     color: var(--mobile-ink);
+    font-size: clamp(0.52rem, 2.4vw, 0.64rem);
+    line-height: 1.45;
+    text-align: left;
+  }
+
+  .battle-history li:last-child {
+    margin-bottom: 0;
   }
 
   .site-footer {

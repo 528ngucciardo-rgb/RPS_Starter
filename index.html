@@ -79,6 +79,47 @@
           <span class="pokemon-type water-type">Water type</span>
         </label>
       </div>
+      <div id="pokemonCarousel" class="carousel slide mobile-pokemon-carousel" data-bs-ride="false">
+        <div class="carousel-indicators">
+          <button type="button" data-bs-target="#pokemonCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Bulbasaur"></button>
+          <button type="button" data-bs-target="#pokemonCarousel" data-bs-slide-to="1" aria-label="Charmander"></button>
+          <button type="button" data-bs-target="#pokemonCarousel" data-bs-slide-to="2" aria-label="Squirtle"></button>
+        </div>
+        <div class="carousel-inner">
+          <div class="carousel-item active">
+            <label class="pokemon-carousel-card" for="chooseBulbasaur">
+              <span class="carousel-pokemon-name">Bulbasaur</span>
+              <span class="carousel-pokemon-type grass-type">Grass type</span>
+              <img src="images/pixelbulbasaur-monochrome.png" alt="Bulbasaur">
+              <span class="carousel-choose">Choose Bulbasaur</span>
+            </label>
+          </div>
+          <div class="carousel-item">
+            <label class="pokemon-carousel-card" for="chooseCharmander">
+              <span class="carousel-pokemon-name">Charmander</span>
+              <span class="carousel-pokemon-type fire-type">Fire type</span>
+              <img src="images/pixelcharmander-monochrome.png" alt="Charmander">
+              <span class="carousel-choose">Choose Charmander</span>
+            </label>
+          </div>
+          <div class="carousel-item">
+            <label class="pokemon-carousel-card" for="chooseSquirtle">
+              <span class="carousel-pokemon-name">Squirtle</span>
+              <span class="carousel-pokemon-type water-type">Water type</span>
+              <img src="images/pixelsquirtle-monochrome.png" alt="Squirtle">
+              <span class="carousel-choose">Choose Squirtle</span>
+            </label>
+          </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#pokemonCarousel" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Previous Pokémon</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#pokemonCarousel" data-bs-slide="next">
+          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Next Pokémon</span>
+        </button>
+      </div>
       <audio id="bulbasaurCry" preload="none" hidden>
         <source src="images/001-bulbasaur.mp3" type="audio/mpeg">
       </audio>
@@ -197,6 +238,7 @@
     <p>TRAINER BATTLE • GRASS, FIRE, WATER</p>
   </footer>
 
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
